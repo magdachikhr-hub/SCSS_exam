@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+$background_color: #fafafa;
+$black: #000000;
+$white: #ffffff;
+$white_opacity: #ffffff20;
+$paragraph_color: #7d7d7d;
+$button_background: #d87d4a;
+$card_background: #f1f1f1;
+$button_text_color: #787878;
+$footer_background: #101010;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+}
+
+header {
+  display: flex;
+  height: 89px;
+  background-color: $black;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 27px 0 36px;
+  border-bottom: 1px solid $white_opacity;
+  h1 {
+    color: $white;
+  }
+  nav {
+    position: relative;
+    .desktop_ver {
+      display: none;
+    }
+    .mobile_ver {
+      display: none;
+      position: absolute;
+    }
+    ul {
+      li {
+        list-style: none;
+        a {
+          text-decoration: none;
+          color: $white;
+          font-size: 13px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+  img.burger:hover ~ .mobile_ver {
+    display: block;
+  }
+  @media screen and (min-width: 750px) {
+    padding: 0 86px 0 165px;
+    height: 96px;
+    img.burger {
+      display: none;
+    }
+    nav .desktop_ver {
+      display: flex;
+      gap: 34px;
+    }
+  }
+}
+
+main {
+  section.first {
+    height: 102px;
+    background-color: $black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: $white;
+      letter-spacing: 2px;
+    }
+    @media screen and (min-width: 750px) {
+      height: 239px;
+      h2 {
+        font-size: 40px;
+        letter-spacing: 1.43px;
+      }
+    }
+  }
+
+  section.second {
+    margin-top: 64px;
+    height: 724px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px 0 24px;
+    gap: 75px;
+    text-align: center;
+    h3 {
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: $black;
+      font-weight: 700;
+      width: 327px;
+    }
+    p {
+      font-size: 15px;
+      font-weight: 400;
+      color: $paragraph_color;
+      margin: 24px 0;
+      width: 327px;
+    }
+    button {
+      width: 160px;
+      height: 48px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: $white;
+      background-color: $button_background;
+      border: none;
+    }
+    @media screen and (min-width: 780px) {
+      flex-direction: row;
+      justify-content: center;
+      gap: 125px;
+      text-align: start;
+
+      img {
+        max-width: 540px;
+        width: 100%;
+        max-height: 560px;
+      }
+      p {
+        margin: 32px 0 40px 0;
+        width: 445px;
+      }
+      h3 {
+        font-size: 40px;
+      }
+    }
+  }
+
+  section.third {
+    height: 683px;
+    margin-top: 120px;
+    margin-bottom: 134px;
+
+    div.cards {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      div.card {
+        width: 327px;
+        padding-bottom: 22px;
+        height: 217px;
+        background-color: $card_background;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        h3 {
+          margin-top: 30px;
+          margin-bottom: 17px;
+        }
+        button {
+          background-color: transparent;
+          color: $button_text_color;
+          border: none;
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          font-size: 13px;
+          letter-spacing: 1px;
+          font-weight: 700;
+        }
+      }
+    }
+    @media screen and (min-width: 750px) {
+      margin-top: 160px;
+      gap: 30px;
+      height: 284px;
+      div.cards {
+        flex-direction: row;
+        justify-content: center;
+        div.card {
+          width: 350px;
+          height: 284px;
+          img {
+            width: 122px;
+            height: 160px;
+          }
+        }
+      }
+    }
+  }
+}
+
+footer {
+  height: 196px;
+  background-color: $footer_background;
+  color: $white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 13px;
+  h2 {
+    margin-bottom: 10px;
+
+    font-weight: 700;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    li {
+      list-style: none;
+      text-align: center;
+      a {
+        text-decoration: none;
+        color: $white;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+  }
+  @media screen and (min-width: 750px) {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 160px;
+    ul {
+      flex-direction: row;
+    }
+  }
+}
